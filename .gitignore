@@ -1,0 +1,19 @@
+# Maven / Spring Boot
+target/
+backend/target/
+*.jar
+*.war
+*.log
+
+# Node / Frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
+.tools/
+
+# IDE & OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
