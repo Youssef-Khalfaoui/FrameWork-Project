@@ -1,8 +1,8 @@
 {
   "info": {
     "_postman_id": "a7f1b8e2-2026-4d8a-9c12-shopizer0001",
-    "name": "Shopizer Admin REST API (ESCT/ISAMM)",
-    "description": "Collection Postman v2.1 complète pour l'API REST Spring Boot inspirée de Shopizer Admin. Chaque entité dispose de son dossier avec cas normaux (200/201/204) et cas d'erreur (400/404/409).",
+    "name": "Kestrel Admin REST API (ESCT/ISAMM)",
+    "description": "Collection Postman v2.1 complète pour l'API REST Spring Boot Kestrel Commerce. Chaque entité dispose de son dossier avec cas normaux (200/201/204) et cas d'erreur (400/404/409).",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -30,7 +30,7 @@
         },
         {
           "name": "GET - Rechercher boutique par nom (200 OK)",
-          "request": { "method": "GET", "url": "{{baseUrl}}/stores/search?name=Shopizer" }
+          "request": { "method": "GET", "url": "{{baseUrl}}/stores/search?name=Kestrel" }
         },
         {
           "name": "GET - Lister les produits d'une boutique (Association 200 OK)",
@@ -55,7 +55,7 @@
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"code\": \"SHOPIZER-MAIN\",\n  \"name\": \"Duplicate Store\",\n  \"currency\": \"EUR\",\n  \"defaultLanguage\": \"fr\",\n  \"email\": \"dup@shopizer.tn\",\n  \"active\": true\n}"
+              "raw": "{\n  \"code\": \"KESTREL-EU\",\n  \"name\": \"Duplicate Store\",\n  \"currency\": \"EUR\",\n  \"defaultLanguage\": \"fr\",\n  \"email\": \"dup@kestrel.tn\",\n  \"active\": true\n}"
             },
             "url": "{{baseUrl}}/stores"
           }
@@ -209,7 +209,7 @@
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"sku\": \"SKU-MBP-14\",\n  \"name\": \"Duplicate SKU\",\n  \"price\": 100.00,\n  \"stockQuantity\": 5,\n  \"storeId\": 1\n}"
+              "raw": "{\n  \"sku\": \"LAP-APP-MBP14\",\n  \"name\": \"Duplicate SKU\",\n  \"price\": 100.00,\n  \"stockQuantity\": 5,\n  \"storeId\": 1\n}"
             },
             "url": "{{baseUrl}}/products"
           }
@@ -431,7 +431,7 @@
       "name": "7. Dashboard",
       "item": [
         {
-          "name": "GET - Résumé KPI Admin Shopizer (200 OK)",
+          "name": "GET - Résumé KPI Admin Kestrel (200 OK)",
           "request": { "method": "GET", "url": "{{baseUrl}}/dashboard/summary" }
         }
       ]
