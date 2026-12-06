@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compte Rendu — Kestrel Commerce (Mini-Projet Spring Boot)</title>
+  <style>
+    @page { size: A4; margin: 18mm 16mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Inter, Arial, sans-serif;
+      color: #111827;
+      background: #f3f4f6;
+      margin: 0;
+      padding: 0;
+      line-height: 1.5;
+      font-size: 13px;
+    }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #111827;
+      color: #f9fafb;
+      padding: 10px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .toolbar button {
+      background: #2dd4bf;
+      color: #0b0e14;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .page {
+      max-width: 900px;
+      margin: 24px auto;
+      background: #ffffff;
+      padding: 40px 44px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+    .cover {
+      min-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid #e5e7eb;
+      padding: 44px;
+      page-break-after: always;
+    }
+    .cover-header {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      color: #374151;
+      border-bottom: 2px solid #111827;
+      padding-bottom: 12px;
+    }
+    .cover-title {
+      text-align: center;
+      margin: 60px 0;
+    }
+    .cover-title .tag {
+      display: inline-block;
+      background: #f3f4f6;
+      border: 1px solid #d1d5db;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 16px;
+    }
+    .cover-title h1 {
+      font-size: 30px;
+      margin: 8px 0 12px;
+      color: #111827;
+    }
+    .cover-title p {
+      font-size: 16px;
+      color: #4b5563;
+      margin: 0;
+    }
+    .cover-meta {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    h2 {
+      font-size: 18px;
+      border-bottom: 2px solid #111827;
+      padding-bottom: 6px;
+      margin-top: 32px;
+      color: #111827;
+    }
+    h3 { font-size: 14px; margin-top: 18px; color: #1f2937; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 20px;
+      font-size: 12px;
+    }
+    th, td {
+      border: 1px solid #d1d5db;
+      padding: 7px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #f3f4f6; font-weight: 600; }
+    code, pre {
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 11.5px;
+    }
+    .postman-card {
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      overflow: hidden;
+      page-break-inside: avoid;
+    }
+    .postman-head {
+      background: #1f2937;
+      color: #f9fafb;
+      padding: 8px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+    .method {
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-right: 8px;
+      font-size: 11px;
+    }
+    .GET { background: #065f46; color: #d1fae5; }
+    .POST { background: #92400e; color: #fef3c7; }
+    .status-ok { color: #34d399; font-weight: 700; }
+    .status-err { color: #fca5a5; font-weight: 700; }
+    .postman-body { padding: 10px 14px; background: #f9fafb; }
+    .postman-body pre {
+      background: #111827;
+      color: #e5e7eb;
+      padding: 10px;
+      border-radius: 6px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 6px 0 8px;
+    }
+    .screenshot {
+      margin: 16px 0 24px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      overflow: hidden;
+      page-break-inside: avoid;
+    }
+    .screenshot img { width: 100%; display: block; }
+    .screenshot figcaption {
+      background: #f3f4f6;
+      padding: 8px 12px;
+      font-size: 12px;
+      color: #374151;
+      font-weight: 500;
+    }
+    @media print {
+      body { background: #ffffff; }
+      .toolbar { display: none; }
+      .page { box-shadow: none; margin: 0; padding: 0; max-width: 100%; }
+      .cover { min-height: 245mm; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="toolbar">
+  <span>Compte Rendu — Kestrel Commerce (ESCT / ISAMM 2026–2027)</span>
+  <button onclick="window.print()">Exporter en PDF (Ctrl + P)</button>
+</div>
+
+<div class="page">
+
+  <!-- 1. PAGE DE GARDE -->
+  <section class="cover">
+    <div class="cover-header">
+      <span>ESCT / ISAMM</span>
+      <span>Année Universitaire : 2026–2027</span>
+    </div>
+
+    <div class="cover-title">
+      <div class="tag">Mini-Projet : Développement d'une API REST avec Spring Boot</div>
+      <h1>Kestrel Commerce</h1>
+      <p>Plateforme d'Administration E-Commerce Multi-Boutiques &amp; Boutique Client</p>
+    </div>
+
+    <div class="cover-meta">
+      <div><strong>Membre 1 :</strong> Youssef Khalfaoui</div>
+      <div><strong>Membre 2 :</strong> [Nom &amp; Prénom du Binôme]</div>
+      <div><strong>Module :</strong> Développement Web / Spring Boot</div>
+      <div><strong>Soutenance :</strong> 11 – 12 Décembre 2026</div>
+      <div><strong>Base de données :</strong> H2 (défaut) &amp; MySQL</div>
+      <div><strong>Dépôt GitHub :</strong> github.com/Youssef-Khalfaoui/FrameWork-Project</div>
+    </div>
+  </section>
+
+  <!-- 2. PRESENTATION DU SUJET -->
+  <h2>1. Présentation du sujet</h2>
+  <p>
+    Ce mini-projet consiste à concevoir et développer une <strong>API REST complète avec Spring Boot</strong> dédiée à la gestion d'une plateforme e-commerce multi-boutiques baptisée <strong>Kestrel Commerce</strong>.
+    L'application permet de gérer les boutiques marchandes (<code>MerchantStore</code>), le catalogue de catégories (<code>Category</code>) et de produits (<code>Product</code>), le fichier clients (<code>Customer</code>), ainsi que le cycle de vie complet des commandes (<code>CustomerOrder</code> et <code>OrderItem</code>).
+  </p>
+  <p>
+    L'architecture respecte la séparation en couches (<code>model</code>, <code>repository</code>, <code>service</code>, <code>controller</code>), l'injection de dépendances par constructeur, les règles métier (unicité des codes/SKU/emails, déduction et restitution automatique des stocks, validation des transitions de statut) ainsi que la gestion centralisée des codes HTTP (<code>200</code>, <code>201</code>, <code>204</code>, <code>400</code>, <code>404</code>, <code>409</code>). Une interface front-end d'administration et une boutique client ont également été développées en complément.
+  </p>
+
+  <!-- 3. SCHEMA DE LA BASE DE DONNEES -->
+  <h2>2. Schéma de la base de données</h2>
+  <p>
+    La base de données comporte <strong>6 entités JPA</strong> (7 tables relationnelles avec la table d'association <code>product_categories</code>), reliées par des associations <code>@ManyToOne</code>, <code>@OneToMany</code> et <code>@ManyToMany</code>, incluant des relations bidirectionnelles (<code>mappedBy</code>) sans boucle infinie JSON grâce à <code>@JsonIgnore</code> et <code>@JsonIgnoreProperties</code>.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Table</th>
+        <th>Colonnes principales</th>
+        <th>Relations JPA</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>merchant_stores</code></td>
+        <td><code>id</code> (PK), <code>code</code> (UNIQUE), <code>name</code>, <code>currency</code>, <code>default_language</code>, <code>email</code>, <code>phone</code>, <code>active</code></td>
+        <td><code>@OneToMany(mappedBy="store")</code> vers <code>Category</code>, <code>Product</code>, <code>Customer</code>, <code>CustomerOrder</code></td>
+      </tr>
+      <tr>
+        <td><code>categories</code></td>
+        <td><code>id</code> (PK), <code>code</code> (UNIQUE), <code>name</code>, <code>description</code>, <code>sort_order</code>, <code>visible</code>, <code>store_id</code> (FK)</td>
+        <td><code>@ManyToOne</code> vers <code>MerchantStore</code> ; <code>@ManyToMany(mappedBy="categories")</code> vers <code>Product</code></td>
+      </tr>
+      <tr>
+        <td><code>products</code></td>
+        <td><code>id</code> (PK), <code>sku</code> (UNIQUE), <code>name</code>, <code>description</code>, <code>price</code>, <code>stock_quantity</code>, <code>active</code>, <code>image_url</code>, <code>created_at</code>, <code>store_id</code> (FK)</td>
+        <td><code>@ManyToOne</code> vers <code>MerchantStore</code> ; <code>@ManyToMany</code> vers <code>Category</code> via <code>product_categories</code></td>
+      </tr>
+      <tr>
+        <td><code>product_categories</code></td>
+        <td><code>product_id</code> (PK, FK), <code>category_id</code> (PK, FK)</td>
+        <td>Table de jointure de l'association <code>@ManyToMany</code> entre <code>Product</code> et <code>Category</code></td>
+      </tr>
+      <tr>
+        <td><code>customers</code></td>
+        <td><code>id</code> (PK), <code>first_name</code>, <code>last_name</code>, <code>email</code> (UNIQUE), <code>phone</code>, <code>billing_address</code>, <code>city</code>, <code>country</code>, <code>store_id</code> (FK)</td>
+        <td><code>@ManyToOne</code> vers <code>MerchantStore</code> ; <code>@OneToMany(mappedBy="customer")</code> vers <code>CustomerOrder</code></td>
+      </tr>
+      <tr>
+        <td><code>customer_orders</code></td>
+        <td><code>id</code> (PK), <code>order_number</code> (UNIQUE), <code>status</code>, <code>total_amount</code>, <code>shipping_address</code>, <code>order_date</code>, <code>store_id</code> (FK), <code>customer_id</code> (FK)</td>
+        <td><code>@ManyToOne</code> vers <code>MerchantStore</code> et <code>Customer</code> ; <code>@OneToMany(mappedBy="order")</code> vers <code>OrderItem</code></td>
+      </tr>
+      <tr>
+        <td><code>order_items</code></td>
+        <td><code>id</code> (PK), <code>quantity</code>, <code>unit_price</code>, <code>line_total</code>, <code>order_id</code> (FK), <code>product_id</code> (FK)</td>
+        <td><code>@ManyToOne</code> vers <code>CustomerOrder</code> et <code>Product</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- 4. TABLEAU DES ENDPOINTS -->
+  <h2>3. Tableau des endpoints REST</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Entité</th>
+        <th>Méthode</th>
+        <th>URL</th>
+        <th>Rôle</th>
+        <th>Codes HTTP</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>MerchantStore</td><td><code>GET</code></td><td><code>/api/v1/stores</code></td><td>Lister toutes les boutiques</td><td><code>200</code></td></tr>
+      <tr><td>MerchantStore</td><td><code>GET</code></td><td><code>/api/v1/stores/{id}</code></td><td>Consulter une boutique par ID</td><td><code>200</code>, <code>404</code></td></tr>
+      <tr><td>MerchantStore</td><td><code>GET</code></td><td><code>/api/v1/stores/search?name=&amp;active=</code></td><td>Rechercher des boutiques</td><td><code>200</code></td></tr>
+      <tr><td>MerchantStore</td><td><code>GET</code></td><td><code>/api/v1/stores/{id}/products</code></td><td>Produits liés à une boutique</td><td><code>200</code>, <code>404</code></td></tr>
+      <tr><td>MerchantStore</td><td><code>POST</code></td><td><code>/api/v1/stores</code></td><td>Créer une boutique</td><td><code>201</code>, <code>400</code>, <code>409</code></td></tr>
+      <tr><td>MerchantStore</td><td><code>PUT</code></td><td><code>/api/v1/stores/{id}</code></td><td>Modifier une boutique</td><td><code>200</code>, <code>400</code>, <code>404</code>, <code>409</code></td></tr>
+      <tr><td>MerchantStore</td><td><code>DELETE</code></td><td><code>/api/v1/stores/{id}</code></td><td>Supprimer une boutique</td><td><code>204</code>, <code>404</code>, <code>409</code></td></tr>
+
+      <tr><td>Category</td><td><code>GET</code></td><td><code>/api/v1/categories</code></td><td>Lister les catégories</td><td><code>200</code></td></tr>
+      <tr><td>Category</td><td><code>GET</code></td><td><code>/api/v1/categories/{id}/products</code></td><td>Produits d'une catégorie</td><td><code>200</code>, <code>404</code></td></tr>
+      <tr><td>Category</td><td><code>POST / PUT / DELETE</code></td><td><code>/api/v1/categories[/{id}]</code></td><td>Créer, modifier ou supprimer</td><td><code>200</code>, <code>201</code>, <code>204</code>, <code>400</code>, <code>404</code>, <code>409</code></td></tr>
+
+      <tr><td>Product</td><td><code>GET</code></td><td><code>/api/v1/products</code></td><td>Lister tous les produits</td><td><code>200</code></td></tr>
+      <tr><td>Product</td><td><code>GET</code></td><td><code>/api/v1/products/search?name=&amp;minPrice=&amp;maxPrice=&amp;active=</code></td><td>Recherche multicritères</td><td><code>200</code>, <code>400</code></td></tr>
+      <tr><td>Product</td><td><code>GET</code></td><td><code>/api/v1/products/low-stock?threshold=5</code></td><td>Produits en stock faible</td><td><code>200</code>, <code>400</code></td></tr>
+      <tr><td>Product</td><td><code>POST / PUT / DELETE</code></td><td><code>/api/v1/products[/{id}]</code></td><td>CRUD produit</td><td><code>200</code>, <code>201</code>, <code>204</code>, <code>400</code>, <code>404</code>, <code>409</code></td></tr>
+
+      <tr><td>Customer</td><td><code>GET</code></td><td><code>/api/v1/customers</code></td><td>Lister les clients</td><td><code>200</code></td></tr>
+      <tr><td>Customer</td><td><code>GET</code></td><td><code>/api/v1/customers/{id}/orders</code></td><td>Commandes d'un client</td><td><code>200</code>, <code>404</code></td></tr>
+      <tr><td>Customer</td><td><code>GET</code></td><td><code>/api/v1/customers/search?keyword=&amp;city=</code></td><td>Rechercher un client</td><td><code>200</code></td></tr>
+      <tr><td>Customer</td><td><code>POST / PUT / DELETE</code></td><td><code>/api/v1/customers[/{id}]</code></td><td>CRUD client</td><td><code>200</code>, <code>201</code>, <code>204</code>, <code>400</code>, <code>404</code>, <code>409</code></td></tr>
+
+      <tr><td>CustomerOrder</td><td><code>GET</code></td><td><code>/api/v1/orders</code></td><td>Lister les commandes</td><td><code>200</code></td></tr>
+      <tr><td>CustomerOrder</td><td><code>GET</code></td><td><code>/api/v1/orders/{id}/items</code></td><td>Lignes d'une commande</td><td><code>200</code>, <code>404</code></td></tr>
+      <tr><td>CustomerOrder</td><td><code>POST</code></td><td><code>/api/v1/orders</code></td><td>Créer une commande (déduit le stock)</td><td><code>201</code>, <code>400</code>, <code>404</code>, <code>409</code></td></tr>
+      <tr><td>CustomerOrder</td><td><code>PATCH</code></td><td><code>/api/v1/orders/{id}/status?status=</code></td><td>Changer le statut (restaure stock si annulée)</td><td><code>200</code>, <code>404</code>, <code>409</code></td></tr>
+      <tr><td>CustomerOrder</td><td><code>DELETE</code></td><td><code>/api/v1/orders/{id}</code></td><td>Supprimer une commande</td><td><code>204</code>, <code>404</code>, <code>409</code></td></tr>
+
+      <tr><td>OrderItem</td><td><code>GET / POST / PUT / DELETE</code></td><td><code>/api/v1/order-items[/{id}]</code></td><td>Gestion des lignes de commande</td><td><code>200</code>, <code>201</code>, <code>204</code>, <code>400</code>, <code>404</code>, <code>409</code></td></tr>
+      <tr><td>Dashboard</td><td><code>GET</code></td><td><code>/api/v1/dashboard/summary</code></td><td>Indicateurs KPI globaux</td><td><code>200</code></td></tr>
+    </tbody>
+  </table>
+
+  <!-- 5. TESTS POSTMAN (REQUETES & REPONSES REELLES) -->
+  <h2>4. Tests de l'API (Collection Postman v2.1)</h2>
+  <p>
+    La collection complète est disponible dans <code>postman/Shopizer_Admin_API.postman_collection.json</code>. Ci-dessous les résultats réels obtenus lors de l'exécution sur <code>http://localhost:8088/api/v1</code> :
+  </p>
+
+  <div class="postman-card">
+    <div class="postman-head">
+      <span><span class="method GET">GET</span><code>/api/v1/stores</code></span>
+      <span class="status-ok">200 OK</span>
+    </div>
+    <div class="postman-body">
+      <pre>[{"id":1,"code":"KESTREL-EU","name":"Kestrel Flagship Europe","currency":"EUR","defaultLanguage":"fr","active":true},
+ {"id":2,"code":"TUNIS-TECH","name":"Kestrel Tunis Tech Hub","currency":"TND","defaultLanguage":"fr","active":true},
+ {"id":3,"code":"KESTREL-LUX","name":"Kestrel Horology & Atelier","currency":"EUR","defaultLanguage":"en","active":true}]</pre>
+      <div><strong>Explication :</strong> Cas normal — retourne la liste des 3 boutiques initialisées au démarrage.</div>
+    </div>
+  </div>
+
+  <div class="postman-card">
+    <div class="postman-head">
+      <span><span class="method GET">GET</span><code>/api/v1/stores/9999</code></span>
+      <span class="status-err">404 Not Found</span>
+    </div>
+    <div class="postman-body">
+      <pre>{"timestamp":"2026-12-06T23:45:08.283298600","status":404,"error":"Not Found","message":"MerchantStore not found with id: 9999","path":"/api/v1/stores/9999"}</pre>
+      <div><strong>Explication :</strong> Cas d'erreur — l'identifiant <code>9999</code> n'existe pas, l'API renvoie proprement un code <code>404</code>.</div>
+    </div>
+  </div>
+
+  <div class="postman-card">
+    <div class="postman-head">
+      <span><span class="method POST">POST</span><code>/api/v1/stores</code> (Code dupliqué)</span>
+      <span class="status-err">409 Conflict</span>
+    </div>
+    <div class="postman-body">
+      <pre>{"timestamp":"2026-12-06T23:45:08.393296","status":409,"error":"Conflict","message":"Store code already exists: KESTREL-EU","path":"/api/v1/stores"}</pre>
+      <div><strong>Explication :</strong> Cas d'erreur métier — la création d'une boutique avec un code déjà existant est bloquée avec un code <code>409 Conflict</code>.</div>
+    </div>
+  </div>
+
+  <div class="postman-card">
+    <div class="postman-head">
+      <span><span class="method POST">POST</span><code>/api/v1/products</code> (Donnée invalide)</span>
+      <span class="status-err">400 Bad Request</span>
+    </div>
+    <div class="postman-body">
+      <pre>{"timestamp":"2026-12-06T23:45:08.424864200","status":400,"error":"Bad Request","message":"Validation failed","path":"/api/v1/products","details":{"price":"Price must be greater than 0"}}</pre>
+      <div><strong>Explication :</strong> Cas d'erreur de validation — un prix négatif (<code>-10</code>) déclenche Bean Validation et retourne <code>400 Bad Request</code>.</div>
+    </div>
+  </div>
+
+  <div class="postman-card">
+    <div class="postman-head">
+      <span><span class="method GET">GET</span><code>/api/v1/products/search?minPrice=100&amp;maxPrice=600&amp;active=true</code></span>
+      <span class="status-ok">200 OK</span>
+    </div>
+    <div class="postman-body">
+      <pre>[{"id":8,"sku":"SMA-OPP-A57","name":"Oppo A57 5G","price":249.99,"stockQuantity":28},
+ {"id":17,"sku":"TAB-APP-IPA-159","name":"iPad Mini 2021 Starlight","price":499.99,"stockQuantity":47},
+ ... (11 produits actifs entre 100€ et 600€)]</pre>
+      <div><strong>Explication :</strong> Recherche paramétrée — filtre les produits actifs dont le prix est compris entre 100 et 600.</div>
+    </div>
+  </div>
+
+  <div class="postman-card">
+    <div class="postman-head">
+      <span><span class="method POST">POST</span><code>/api/v1/orders</code> (Commande valide)</span>
+      <span class="status-ok">201 Created</span>
+    </div>
+    <div class="postman-body">
+      <pre>{"id":9,"orderNumber":"ORD-DOC-001","status":"PENDING","totalAmount":1099.99,"shippingAddress":"18 Av Habib Bourguiba, Tunis",
+ "items":[{"id":15,"quantity":1,"unitPrice":1099.99,"lineTotal":1099.99,"product":{"id":6,"sku":"SMA-APP-IP13P","stockQuantity":21}}]}</pre>
+      <div><strong>Explication :</strong> Cas normal — crée la commande, calcule automatiquement <code>totalAmount</code> et décrémente le stock du produit (de 22 à 21).</div>
+    </div>
+  </div>
+
+  <div class="postman-card">
+    <div class="postman-head">
+      <span><span class="method POST">POST</span><code>/api/v1/orders</code> (Stock insuffisant)</span>
+      <span class="status-err">409 Conflict</span>
+    </div>
+    <div class="postman-body">
+      <pre>{"timestamp":"2026-12-06T23:45:08.515377800","status":409,"error":"Conflict","message":"Insufficient stock for product LAP-ASU-ZEN15 (available: 4, requested: 999)","path":"/api/v1/orders"}</pre>
+      <div><strong>Explication :</strong> Cas d'erreur métier — refuse la commande lorsque la quantité demandée dépasse le stock disponible (<code>409 Conflict</code>).</div>
+    </div>
+  </div>
+
+  <div class="postman-card">
+    <div class="postman-head">
+      <span><span class="method GET">GET</span><code>/api/v1/dashboard/summary</code></span>
+      <span class="status-ok">200 OK</span>
+    </div>
+    <div class="postman-body">
+      <pre>{"totalStores":3,"activeStores":3,"totalCategories":8,"totalProducts":47,"lowStockProducts":10,"totalCustomers":7,"totalOrders":9,"pendingOrders":3,"totalRevenue":26699.83}</pre>
+      <div><strong>Explication :</strong> Agrégation globale — fournit les indicateurs clés en temps réel pour le tableau de bord d'administration.</div>
+    </div>
+  </div>
+
+  <!-- 6. CAPTURES DE L'INTERFACE FRONT-END -->
+  <h2>5. Captures d'écran de l'interface Front-End</h2>
+  <p>
+    En complément de l'API REST, une interface d'administration et une boutique client ont été développées en thème sombre.
+  </p>
+
+  <figure class="screenshot">
+    <img src="screenshots/overview.png" alt="Console d'administration - Vue d'ensemble" />
+    <figcaption>Figure 1 : Console d'administration Kestrel — Tableau de bord KPI et alertes de stock faible.</figcaption>
+  </figure>
+
+  <figure class="screenshot">
+    <img src="screenshots/products.png" alt="Catalogue Produits" />
+    <figcaption>Figure 2 : Gestion du catalogue produits avec miniatures, catégories, prix et niveaux de stock.</figcaption>
+  </figure>
+
+  <figure class="screenshot">
+    <img src="screenshots/boutique.png" alt="Boutique Client" />
+    <figcaption>Figure 3 : Boutique client permettant de filtrer par catégorie, consulter les produits et passer commande.</figcaption>
+  </figure>
+
+</div>
+</body>
+</html>
