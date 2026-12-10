@@ -61,6 +61,9 @@ public class OrderItemService {
         }
         Product product = productRepository.findById(request.productId())
                 .orElseThrow(() -> new ResourceNotFoundException("Product not found with id: " + request.productId()));
+        if (!product.getStore().getId().equals(order.getStore().getId())) {
+            throw new BusinessRuleException("Product does not belong to the order's store");
+        }
         if (!product.isActive()) {
             throw new BusinessRuleException("Cannot add inactive product: " + product.getSku());
         }
@@ -86,12 +89,21 @@ public class OrderItemService {
     public OrderItem update(Long id, OrderItemRequest request) {
         OrderItem existing = findById(id);
         CustomerOrder order = existing.getOrder();
+        if (!order.getId().equals(request.orderId())) {
+            throw new BusinessRuleException("Cannot move an order item to a different order");
+        }
+        if (!existing.getProduct().getId().equals(request.productId())) {
+            throw new BusinessRuleException("Cannot change the product of an existing order item");
+        }
         if (order.getStatus() != OrderStatus.PENDING && order.getStatus() != OrderStatus.CONFIRMED) {
             throw new ConflictException("Cannot update items of order in status: " + order.getStatus());
         }
 
         Product product = existing.getProduct();
         int delta = request.quantity() - existing.getQuantity();
+        if (delta > 0 && !product.isActive()) {
+            throw new BusinessRuleException("Cannot increase quantity for inactive product: " + product.getSku());
+        }
         if (delta > 0 && product.getStockQuantity() < delta) {
             throw new ConflictException("Insufficient stock for product " + product.getSku());
         }

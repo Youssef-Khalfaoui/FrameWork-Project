@@ -1,15 +1,12 @@
 package com.esct.shopizer.service;
 
 import com.esct.shopizer.dto.DashboardSummary;
-import com.esct.shopizer.model.CustomerOrder;
-import com.esct.shopizer.model.MerchantStore;
 import com.esct.shopizer.model.OrderStatus;
 import com.esct.shopizer.repository.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
-import java.util.List;
 
 @Service
 @Transactional(readOnly = true)
@@ -35,24 +32,21 @@ public class DashboardService {
     }
 
     public DashboardSummary getSummary() {
-        List<MerchantStore> stores = storeRepository.findAll();
-        long activeStores = stores.stream().filter(MerchantStore::isActive).count();
-        long lowStockProducts = productRepository.findByStockQuantityLessThanEqual(5).size();
-        List<CustomerOrder> orders = orderRepository.findAll();
-        long pendingOrders = orders.stream().filter(o -> o.getStatus() == OrderStatus.PENDING).count();
-        BigDecimal totalRevenue = orders.stream()
-                .filter(o -> o.getStatus() != OrderStatus.CANCELLED)
-                .map(CustomerOrder::getTotalAmount)
-                .reduce(BigDecimal.ZERO, BigDecimal::add);
+        long totalStores = storeRepository.count();
+        long activeStores = storeRepository.countByActiveTrue();
+        long lowStockProducts = productRepository.countByStockQuantityLessThanEqual(5);
+        long totalOrders = orderRepository.count();
+        long pendingOrders = orderRepository.countByStatus(OrderStatus.PENDING);
+        BigDecimal totalRevenue = orderRepository.sumTotalAmountByStatusNot(OrderStatus.CANCELLED);
 
         return new DashboardSummary(
-                stores.size(),
+                totalStores,
                 activeStores,
                 categoryRepository.count(),
                 productRepository.count(),
                 lowStockProducts,
                 customerRepository.count(),
-                orders.size(),
+                totalOrders,
                 pendingOrders,
                 totalRevenue
         );

@@ -106,6 +106,9 @@ public class CustomerOrderService {
             Product product = productRepository.findById(line.productId())
                     .orElseThrow(() -> new ResourceNotFoundException("Product not found with id: " + line.productId()));
 
+            if (!product.getStore().getId().equals(store.getId())) {
+                throw new BusinessRuleException("Product does not belong to the selected store: " + product.getSku());
+            }
             if (!product.isActive()) {
                 throw new BusinessRuleException("Product is inactive and cannot be ordered: " + product.getSku());
             }

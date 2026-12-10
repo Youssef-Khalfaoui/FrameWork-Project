@@ -45,14 +45,22 @@ public class CustomerService {
 
     @Transactional(readOnly = true)
     public List<Customer> search(String keyword, String city) {
+        List<Customer> base;
         if (keyword != null && !keyword.isBlank()) {
             String q = keyword.trim();
-            return customerRepository.findByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCaseOrEmailContainingIgnoreCase(q, q, q);
+            base = customerRepository.findByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCaseOrEmailContainingIgnoreCase(q, q, q);
+        } else if (city != null && !city.isBlank()) {
+            base = customerRepository.findByCityIgnoreCase(city.trim());
+        } else {
+            base = customerRepository.findAll();
         }
         if (city != null && !city.isBlank()) {
-            return customerRepository.findByCityIgnoreCase(city.trim());
+            String targetCity = city.trim();
+            return base.stream()
+                    .filter(c -> c.getCity() != null && c.getCity().equalsIgnoreCase(targetCity))
+                    .toList();
         }
-        return customerRepository.findAll();
+        return base;
     }
 
     public Customer create(CustomerRequest request) {

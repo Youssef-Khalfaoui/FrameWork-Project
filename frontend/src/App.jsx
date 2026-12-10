@@ -117,7 +117,7 @@ export default function App() {
       `${c.firstName} ${c.lastName} ${c.email}`.toLowerCase().includes(customerQuery.toLowerCase())
   );
 
-  const handleDelete = async (fn) => {
+  const runAction = async (fn) => {
     setError('');
     try {
       await fn();
@@ -405,7 +405,7 @@ export default function App() {
                             >
                               <Pencil size={13} />
                             </button>
-                            <button className="btn btn-danger" onClick={() => handleDelete(() => api.deleteProduct(p.id))}>
+                            <button className="btn btn-danger" onClick={() => runAction(() => api.deleteProduct(p.id))}>
                               <Trash2 size={13} />
                             </button>
                           </td>
@@ -457,7 +457,7 @@ export default function App() {
                             <button className="btn" style={{ marginRight: 6 }} onClick={() => setCategoryModal({ ...c, storeId: c.store?.id })}>
                               <Pencil size={13} />
                             </button>
-                            <button className="btn btn-danger" onClick={() => handleDelete(() => api.deleteCategory(c.id))}>
+                            <button className="btn btn-danger" onClick={() => runAction(() => api.deleteCategory(c.id))}>
                               <Trash2 size={13} />
                             </button>
                           </td>
@@ -518,7 +518,7 @@ export default function App() {
                               className="select"
                               value={o.status}
                               disabled={o.status === 'CANCELLED' || o.status === 'DELIVERED'}
-                              onChange={(e) => handleDelete(() => api.updateOrderStatus(o.id, e.target.value))}
+                              onChange={(e) => runAction(() => api.updateOrderStatus(o.id, e.target.value))}
                             >
                               {['PENDING', 'CONFIRMED', 'SHIPPED', 'DELIVERED', 'CANCELLED'].map((st) => (
                                 <option key={st} value={st}>{st}</option>
@@ -585,7 +585,7 @@ export default function App() {
                             <button className="btn" style={{ marginRight: 6 }} onClick={() => setCustomerModal({ ...c, storeId: c.store?.id })}>
                               <Pencil size={13} />
                             </button>
-                            <button className="btn btn-danger" onClick={() => handleDelete(() => api.deleteCustomer(c.id))}>
+                            <button className="btn btn-danger" onClick={() => runAction(() => api.deleteCustomer(c.id))}>
                               <Trash2 size={13} />
                             </button>
                           </td>
@@ -639,7 +639,7 @@ export default function App() {
                             <button className="btn" style={{ marginRight: 6 }} onClick={() => setStoreModal(s)}>
                               <Pencil size={13} />
                             </button>
-                            <button className="btn btn-danger" onClick={() => handleDelete(() => api.deleteStore(s.id))}>
+                            <button className="btn btn-danger" onClick={() => runAction(() => api.deleteStore(s.id))}>
                               <Trash2 size={13} />
                             </button>
                           </td>

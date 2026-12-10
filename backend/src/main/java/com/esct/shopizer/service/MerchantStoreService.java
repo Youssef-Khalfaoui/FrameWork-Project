@@ -32,13 +32,17 @@ public class MerchantStoreService {
 
     @Transactional(readOnly = true)
     public List<MerchantStore> search(String name, Boolean active) {
+        List<MerchantStore> base;
         if (name != null && !name.isBlank()) {
-            return storeRepository.findByNameContainingIgnoreCase(name.trim());
+            base = storeRepository.findByNameContainingIgnoreCase(name.trim());
+        } else if (Boolean.TRUE.equals(active)) {
+            base = storeRepository.findByActiveTrue();
+        } else {
+            base = storeRepository.findAll();
         }
-        if (Boolean.TRUE.equals(active)) {
-            return storeRepository.findByActiveTrue();
-        }
-        return storeRepository.findAll();
+        return base.stream()
+                .filter(s -> active == null || s.isActive() == active)
+                .toList();
     }
 
     public MerchantStore create(MerchantStore store) {
@@ -72,8 +76,11 @@ public class MerchantStoreService {
 
     public void delete(Long id) {
         MerchantStore existing = findById(id);
-        if (!existing.getOrders().isEmpty() || !existing.getProducts().isEmpty()) {
-            throw new ConflictException("Cannot delete store with existing products or orders");
+        if (!existing.getOrders().isEmpty()
+                || !existing.getProducts().isEmpty()
+                || !existing.getCategories().isEmpty()
+                || !existing.getCustomers().isEmpty()) {
+            throw new ConflictException("Cannot delete store with existing categories, products, customers, or orders");
         }
         storeRepository.delete(existing);
     }

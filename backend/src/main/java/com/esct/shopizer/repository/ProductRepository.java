@@ -16,4 +16,5 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     List<Product> findByPriceBetween(BigDecimal minPrice, BigDecimal maxPrice);
     List<Product> findByActiveTrue();
     List<Product> findByStockQuantityLessThanEqual(Integer threshold);
+    long countByStockQuantityLessThanEqual(Integer threshold);
 }

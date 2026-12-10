@@ -40,12 +40,10 @@ public class DataSeeder implements CommandLineRunner {
             return;
         }
 
-        // 1. Merchant Stores
         MerchantStore mainStore = saveStore("KESTREL-EU", "Kestrel Flagship Europe", "EUR", "fr", "ops@kestrel-commerce.eu", "+33 1 86 95 40 10", true);
         MerchantStore tunisStore = saveStore("TUNIS-TECH", "Kestrel Tunis Tech Hub", "TND", "fr", "contact@kestrel-tunis.tn", "+216 71 890 110", true);
         MerchantStore horologyStore = saveStore("KESTREL-LUX", "Kestrel Horology & Atelier", "EUR", "en", "atelier@kestrel-lux.ch", "+41 22 518 09 40", true);
 
-        // 2. Categories
         Category laptops = saveCategory("CAT-LAPTOPS", "Laptops & Workstations", "Flagship developer and creator notebooks", 1, true, mainStore);
         Category phones = saveCategory("CAT-PHONES", "Smartphones", "Unlocked 5G flagship smartphones", 2, true, mainStore);
         Category accessories = saveCategory("CAT-ACC", "Audio & Accessories", "Wireless audio, chargers, and studio mounts", 3, true, mainStore);
@@ -55,7 +53,6 @@ public class DataSeeder implements CommandLineRunner {
         Category fashion = saveCategory("CAT-FASHION", "Footwear & Leather", "Designer sneakers, bags, and travel packs", 5, true, mainStore);
         Category fragrances = saveCategory("CAT-FRAGRANCE", "Fine Fragrances", "Signature eau de parfum and unisex scents", 6, true, mainStore);
 
-        // 3. Real Products with verified CDN images
         Product mbp14 = saveProduct("LAP-APP-MBP14", "Apple MacBook Pro 14\" Space Grey",
                 "Apple M1 Pro chip, Liquid Retina XDR display, 16GB unified memory, 512GB SSD",
                 "1999.99", 14, true,
@@ -184,7 +181,6 @@ public class DataSeeder implements CommandLineRunner {
         saveProduct("FRA-DIO-DIO-008", "Dior J'adore", "J'adore by Dior is a luxurious and floral fragrance, known for its blend of ylang-ylang, rose, and jasmine. It embodies femininity and sophistication.", "89.99", 98, true, "https://cdn.dummyjson.com/product-images/fragrances/dior-j'adore/thumbnail.webp", mainStore, Set.of(fragrances));
         saveProduct("FRA-DOL-DOL-009", "Dolce Shine Eau de", "Dolce Shine by Dolce & Gabbana is a vibrant and fruity fragrance, featuring notes of mango, jasmine, and blonde woods. It's a joyful and youthful scent.", "69.99", 4, true, "https://cdn.dummyjson.com/product-images/fragrances/dolce-shine-eau-de/thumbnail.webp", mainStore, Set.of(fragrances));
 
-        // 4. Customers
         Customer c1 = saveCustomer("Amine", "Ben Salah", "amine.bensalah@esct.tn", "+216 22 340 112", "18 Avenue Habib Bourguiba", "Tunis", "Tunisia", mainStore);
         Customer c2 = saveCustomer("Salma", "Trabelsi", "salma.trabelsi@isamm.tn", "+216 55 812 904", "42 Rue de la Liberte", "Manouba", "Tunisia", mainStore);
         Customer c3 = saveCustomer("Claire", "Moreau", "claire.moreau@atelier-paris.fr", "+33 6 42 18 77 09", "14 Rue des Martyrs", "Paris", "France", mainStore);
@@ -193,7 +189,6 @@ public class DataSeeder implements CommandLineRunner {
         Customer c6 = saveCustomer("Marc", "Delacroix", "marc.delacroix@geneva-private.ch", "+41 79 310 44 20", "22 Rue du Rhone", "Geneva", "Switzerland", horologyStore);
         Customer c7 = saveCustomer("Ines", "Bouazizi", "ines.bouazizi@sousse-studio.tn", "+216 50 912 440", "8 Boulevard du 14 Janvier", "Sousse", "Tunisia", mainStore);
 
-        // 5. Orders with realistic timelines & statuses
         createSeedOrder("ORD-2026-1001", OrderStatus.DELIVERED, "18 Avenue Habib Bourguiba, Tunis", LocalDateTime.now().minusDays(6), mainStore, c1,
                 List.of(new LineSpec(mbp14, 1), new LineSpec(selfieLamp, 2)));
 

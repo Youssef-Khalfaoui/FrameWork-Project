@@ -10,5 +10,6 @@ public interface MerchantStoreRepository extends JpaRepository<MerchantStore, Lo
     Optional<MerchantStore> findByCodeIgnoreCase(String code);
     boolean existsByCodeIgnoreCase(String code);
     List<MerchantStore> findByActiveTrue();
+    long countByActiveTrue();
     List<MerchantStore> findByNameContainingIgnoreCase(String name);
 }
