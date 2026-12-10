@@ -125,6 +125,6 @@ Ouvrez **`http://localhost:5173/`** dans votre navigateur.
 
 ## 7. Collection Postman
 
-Importez `postman/Kestrel_Commerce_API.postman_collection.json` dans **Postman** :
+Importez `postman/Shopizer_Admin_API.postman_collection.json` dans **Postman** :
 - **7 dossiers** (`Dashboard`, `MerchantStore`, `Category`, `Product`, `Customer`, `CustomerOrder`, `OrderItem`)
 - **71 requêtes** couvrant tous les cas normaux (`200`, `201`, `204`) et les cas d'erreur (`400`, `404`, `409`).
