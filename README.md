@@ -1,6 +1,6 @@
 # Kestrel Commerce — Spring Boot REST API & Boutique Admin
 
-Projet universitaire (**ESCT / ISAMM — 2026-2027**) inspiré de **Shopizer** : une API REST complète en **Spring Boot** connectée en temps réel à une **Console d'Administration** et une **Boutique Client** (**React 19 + Vite**).
+Projet universitaire (**ESCT / ISAMM — 2026-2027**) : une API REST e-commerce complète en **Spring Boot** connectée en temps réel à une **Console d'Administration** et une **Boutique Client** (**React 19 + Vite**).
 
 ---
 
@@ -57,11 +57,11 @@ cd backend
 .\mvnw.cmd spring-boot:run
 ```
 
-Attendez le message `Started ShopizerAdminApplication` (port **8088**).
+Attendez le message `Tomcat started on port 8088` (port **8088**).
 
 - **API REST :** `http://localhost:8088/api/v1`
 - **Console H2 (base en mémoire) :** `http://localhost:8088/h2-console`
-  - **JDBC URL :** `jdbc:h2:mem:shopizerdb`
+  - **JDBC URL :** *(voir `backend/src/main/resources/application.properties`)*
   - **User :** `sa` | **Password :** *(laisser vide)*
 - Au démarrage, `DataSeeder` crée automatiquement **3 boutiques**, **8 catégories**, **47 produits**, **7 clients** et **8 commandes**.
 
