@@ -119,8 +119,8 @@ public class DataSeeder implements CommandLineRunner {
                 "/images/products/MOB-TEC-MONO.jpg",
                 tunisStore, Set.of(outlet));
 
-        Product longines = saveProduct("WAT-LON-MC01", "Longines Master Collection",
-                "Automatic Swiss chronograph with silvered barleycorn dial and alligator strap",
+        Product longines = saveProduct("WAT-LON-MC01", "Longines HydroConquest",
+                "Automatic Swiss diver's timepiece with cobalt-blue ceramic bezel and two-tone steel bracelet",
                 "1499.99", 7, true,
                 "/images/products/WAT-LON-MC01.jpg",
                 horologyStore, Set.of(watches));
@@ -132,13 +132,13 @@ public class DataSeeder implements CommandLineRunner {
                 horologyStore, Set.of(watches));
 
         Product rolexDatejust = saveProduct("WAT-ROL-DJ41", "Rolex Datejust 41",
-                "Iconic Oyster Perpetual timepiece with fluted bezel and Jubilee bracelet",
+                "Iconic Oyster Perpetual timepiece with fluted bezel, diamond-set dial, and Jubilee bracelet",
                 "10999.99", 5, true,
                 "/images/products/WAT-ROL-DJ41.jpg",
                 horologyStore, Set.of(watches));
 
-        Product rolexMoon = saveProduct("WAT-ROL-MOON", "Rolex Cellini Moonphase",
-                "18k Everose gold dress watch with astronomical moonphase indicator",
+        Product rolexMoon = saveProduct("WAT-ROL-MOON", "Rolex Datejust Two-Tone",
+                "Classic Oyster Perpetual dress watch in 18k gold and steel with silver sunburst dial",
                 "12999.99", 1, true,
                 "/images/products/WAT-ROL-MOON.jpg",
                 horologyStore, Set.of(watches));
@@ -163,23 +163,23 @@ public class DataSeeder implements CommandLineRunner {
         saveProduct("HOM-BRD-DEC-043", "Decoration Swing", "The Decoration Swing is a charming addition to your home decor. Crafted with intricate details, it adds a touch of elegance and whimsy to any room.", "59.99", 47, true, "/images/products/HOM-BRD-DEC-043.jpg", mainStore, Set.of(homeDecor));
         saveProduct("HOM-BRD-FAM-044", "Family Tree Photo Frame", "The Family Tree Photo Frame is a sentimental and stylish way to display your cherished family memories. With multiple photo slots, it tells the story of your loved ones.", "29.99", 77, true, "/images/products/HOM-BRD-FAM-044.jpg", mainStore, Set.of(homeDecor));
         saveProduct("HOM-BRD-HOU-045", "House Showpiece Plant", "The House Showpiece Plant is an artificial plant that brings a touch of nature to your home without the need for maintenance. It adds greenery and style to any space.", "39.99", 28, true, "/images/products/HOM-BRD-HOU-045.jpg", mainStore, Set.of(homeDecor));
-        saveProduct("HOM-BRD-PLA-046", "Plant Pot", "The Plant Pot is a stylish container for your favorite plants. With a sleek design, it complements your indoor or outdoor garden, adding a modern touch to your plant display.", "14.99", 59, true, "/images/products/HOM-BRD-PLA-046.jpg", mainStore, Set.of(homeDecor));
+        saveProduct("HOM-BRD-PLA-046", "Stoneware Vase & Dried Botanicals", "A textured stoneware vase paired with natural dried botanical stems on a decorative wooden trivet, bringing warm organic character to any shelf or table.", "14.99", 59, true, "/images/products/HOM-BRD-PLA-046.jpg", mainStore, Set.of(homeDecor));
         saveProduct("WOM-IWC-ING-190", "IWC Ingenieur Automatic Steel", "The IWC Ingenieur Automatic Steel watch is a durable and sophisticated timepiece. With a stainless steel case and automatic movement, it combines precision and style for watch enthusiasts.", "4999.99", 90, true, "/images/products/WOM-IWC-ING-190.jpg", horologyStore, Set.of(watches));
         saveProduct("WOM-ROL-ROL-191", "Rolex Cellini Moonphase Women", "The Rolex Cellini Moonphase watch is a masterpiece of horology. Featuring a moon phase complication, it showcases the craftsmanship and elegance that Rolex is renowned for.", "15999.99", 52, true, "/images/products/WOM-ROL-ROL-191.jpg", horologyStore, Set.of(watches));
         saveProduct("WOM-ROL-ROL-192", "Rolex Datejust Women", "The Rolex Datejust Women's watch is an iconic timepiece designed for women. With a timeless design and a date complication, it offers both elegance and functionality.", "10999.99", 4, true, "/images/products/WOM-ROL-ROL-192.jpg", horologyStore, Set.of(watches));
         saveProduct("WOM-FAS-WAT-193", "Watch Gold for Women", "The Gold Women's Watch is a stunning accessory that combines luxury and style. Featuring a gold-plated case and a chic design, it adds a touch of glamour to any outfit.", "799.99", 0, true, "/images/products/WOM-FAS-WAT-193.jpg", horologyStore, Set.of(watches));
-        saveProduct("WOM-FAS-BLU-172", "Blue Women's Handbag", "The Blue Women's Handbag is a stylish and spacious accessory for everyday use. With a vibrant blue color and multiple compartments, it combines fashion and functionality.", "49.99", 76, true, "/images/products/WOM-FAS-BLU-172.jpg", mainStore, Set.of(fashion));
-        saveProduct("WOM-HES-HES-173", "Heshe Women's Leather Bag", "The Heshe Women's Leather Bag is a luxurious and high-quality leather bag for the sophisticated woman. With a timeless design and durable craftsmanship, it's a versatile accessory.", "129.99", 99, true, "/images/products/WOM-HES-HES-173.jpg", mainStore, Set.of(fashion));
-        saveProduct("WOM-PRA-PRA-174", "Prada Women Bag", "The Prada Women Bag is an iconic designer bag that exudes elegance and luxury. Crafted with precision and featuring the Prada logo, it's a statement piece for fashion enthusiasts.", "599.99", 75, true, "/images/products/WOM-PRA-PRA-174.jpg", mainStore, Set.of(fashion));
-        saveProduct("WOM-URB-WHI-175", "White Faux Leather Backpack", "The White Faux Leather Backpack is a trendy and practical backpack for the modern woman. With a sleek white design and ample storage space, it's perfect for both casual and on-the-go styles.", "39.99", 39, true, "/images/products/WOM-URB-WHI-175.jpg", mainStore, Set.of(fashion));
-        saveProduct("MEN-NIK-NIK-088", "Nike Air Jordan 1 Red And Black", "The Nike Air Jordan 1 in Red and Black is an iconic basketball sneaker known for its stylish design and high-performance features, making it a favorite among sneaker enthusiasts and athletes.", "149.99", 7, true, "/images/products/MEN-NIK-NIK-088.jpg", mainStore, Set.of(fashion));
-        saveProduct("MEN-NIK-NIK-089", "Nike Baseball Cleats", "Nike Baseball Cleats are designed for maximum traction and performance on the baseball field. They provide stability and support for players during games and practices.", "79.99", 12, true, "/images/products/MEN-NIK-NIK-089.jpg", mainStore, Set.of(fashion));
-        saveProduct("MEN-PUM-PUM-090", "Puma Future Rider Trainers", "The Puma Future Rider Trainers offer a blend of retro style and modern comfort. Perfect for casual wear, these trainers provide a fashionable and comfortable option for everyday use.", "89.99", 90, true, "/images/products/MEN-PUM-PUM-090.jpg", mainStore, Set.of(fashion));
-        saveProduct("MEN-OFF-SPO-091", "Sports Sneakers Off White & Red", "The Sports Sneakers in Off White and Red combine style and functionality, making them a fashionable choice for sports enthusiasts. The red and off-white color combination adds a bold and energetic touch.", "119.99", 17, true, "/images/products/MEN-OFF-SPO-091.jpg", mainStore, Set.of(fashion));
-        saveProduct("FRA-CAL-CAL-006", "Calvin Klein CK One", "CK One by Calvin Klein is a classic unisex fragrance, known for its fresh and clean scent. It's a versatile fragrance suitable for everyday wear.", "49.99", 29, true, "/images/products/FRA-CAL-CAL-006.jpg", mainStore, Set.of(fragrances));
-        saveProduct("FRA-CHA-CHA-007", "Chanel Coco Noir Eau De", "Coco Noir by Chanel is an elegant and mysterious fragrance, featuring notes of grapefruit, rose, and sandalwood. Perfect for evening occasions.", "129.99", 58, true, "/images/products/FRA-CHA-CHA-007.jpg", mainStore, Set.of(fragrances));
-        saveProduct("FRA-DIO-DIO-008", "Dior J'adore", "J'adore by Dior is a luxurious and floral fragrance, known for its blend of ylang-ylang, rose, and jasmine. It embodies femininity and sophistication.", "89.99", 98, true, "/images/products/FRA-DIO-DIO-008.jpg", mainStore, Set.of(fragrances));
-        saveProduct("FRA-DOL-DOL-009", "Dolce Shine Eau de", "Dolce Shine by Dolce & Gabbana is a vibrant and fruity fragrance, featuring notes of mango, jasmine, and blonde woods. It's a joyful and youthful scent.", "69.99", 4, true, "/images/products/FRA-DOL-DOL-009.jpg", mainStore, Set.of(fragrances));
+        saveProduct("WOM-FAS-BLU-172", "Slate Grey Leather Satchel", "A structured pebbled grey leather satchel with gold-tone double buckle straps and top handle, designed for polished everyday carry.", "49.99", 76, true, "/images/products/WOM-FAS-BLU-172.jpg", mainStore, Set.of(fashion));
+        saveProduct("WOM-HES-HES-173", "Cognac Full-Grain Leather Backpack", "A handcrafted cognac-brown leather backpack featuring a spacious front zip pocket, reinforced top handle, and durable stitched seams.", "129.99", 99, true, "/images/products/WOM-HES-HES-173.jpg", mainStore, Set.of(fashion));
+        saveProduct("WOM-PRA-PRA-174", "Minimalist Black Flap Backpack", "A sleek matte-black leather flap backpack with center strap closure and compact silhouette, ideal for city commuting.", "599.99", 75, true, "/images/products/WOM-PRA-PRA-174.jpg", mainStore, Set.of(fashion));
+        saveProduct("WOM-URB-WHI-175", "Saddle Brown Leather Backpack", "A warm saddle-brown leather backpack with gusseted side pockets and front zip compartment for travel and daily essentials.", "39.99", 39, true, "/images/products/WOM-URB-WHI-175.jpg", mainStore, Set.of(fashion));
+        saveProduct("MEN-NIK-NIK-088", "Nike Flyknit Crimson Runner", "Lightweight crimson-red Nike Flyknit running sneaker engineered with a breathable knit upper and cushioned white foam sole.", "149.99", 7, true, "/images/products/MEN-NIK-NIK-088.jpg", mainStore, Set.of(fashion));
+        saveProduct("MEN-NIK-NIK-089", "Nike Air Force 1 Pastel Shadow", "Layered pastel-toned Nike low-top leather sneakers combining soft lilac, blush, and cream panels with a chunky cushioned sole.", "79.99", 12, true, "/images/products/MEN-NIK-NIK-089.jpg", mainStore, Set.of(fashion));
+        saveProduct("MEN-PUM-PUM-090", "Nike Metcon Black & White Trainer", "Low-profile black and white athletic training shoe with breathable hex-mesh upper, supportive heel clip, and crisp white Swoosh.", "89.99", 90, true, "/images/products/MEN-PUM-PUM-090.jpg", mainStore, Set.of(fashion));
+        saveProduct("MEN-OFF-SPO-091", "Nike White & Black Air Runner", "Breathable white knit running sneakers featuring a bold black Swoosh, padded collar, and visible Air heel cushioning.", "119.99", 17, true, "/images/products/MEN-OFF-SPO-091.jpg", mainStore, Set.of(fashion));
+        saveProduct("FRA-CAL-CAL-006", "Valentino Amber Eau De Parfum", "Warm amber fragrance housed in a faceted glass flacon with a dark geometric cap, blending rich vanilla and woody notes.", "49.99", 29, true, "/images/products/FRA-CAL-CAL-006.jpg", mainStore, Set.of(fragrances));
+        saveProduct("FRA-CHA-CHA-007", "Gabrielle Chanel Eau De Parfum", "Luminous solar floral fragrance in a square-cut Chanel glass flacon, combining jasmine, ylang-ylang, and orange blossom.", "129.99", 58, true, "/images/products/FRA-CHA-CHA-007.jpg", mainStore, Set.of(fragrances));
+        saveProduct("FRA-DIO-DIO-008", "Midnight Noir Rose Parfum", "Mysterious evening fragrance in a sleek dark glass flacon with metallic cap, accented by velvety black-rose and musk notes.", "89.99", 98, true, "/images/products/FRA-DIO-DIO-008.jpg", mainStore, Set.of(fragrances));
+        saveProduct("FRA-DOL-DOL-009", "Gucci Mémoire Eau De Parfum", "Botanical unisex fragrance presented in a fluted emerald-green glass bottle with a brushed gold cap and herbal chamomile notes.", "69.99", 4, true, "/images/products/FRA-DOL-DOL-009.jpg", mainStore, Set.of(fragrances));
 
         Customer c1 = saveCustomer("Amine", "Ben Salah", "amine.bensalah@esct.tn", "+216 22 340 112", "18 Avenue Habib Bourguiba", "Tunis", "Tunisia", mainStore);
         Customer c2 = saveCustomer("Salma", "Trabelsi", "salma.trabelsi@isamm.tn", "+216 55 812 904", "42 Rue de la Liberte", "Manouba", "Tunisia", mainStore);
