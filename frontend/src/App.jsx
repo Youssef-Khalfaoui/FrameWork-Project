@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { api } from './api';
 import Storefront from './Storefront.jsx';
+import ProductImage from './ProductImage.jsx';
 
 const STATUS_BADGE = {
   PENDING: 'badge-warning',
@@ -292,7 +293,7 @@ export default function App() {
                           <td className="tabular-nums">{p.sku}</td>
                           <td>
                             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                              <ProductThumb url={p.imageUrl} name={p.name} />
+                              <ProductThumb url={p.imageUrl} name={p.name} categories={p.categories} />
                               <span style={{ fontWeight: 500 }}>{p.name}</span>
                             </div>
                           </td>
@@ -362,7 +363,7 @@ export default function App() {
                           <td className="tabular-nums">{p.sku}</td>
                           <td>
                             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                              <ProductThumb url={p.imageUrl} name={p.name} />
+                              <ProductThumb url={p.imageUrl} name={p.name} categories={p.categories} />
                               <div>
                                 <div style={{ fontWeight: 500 }}>{p.name}</div>
                                 {p.description && (
@@ -727,25 +728,24 @@ export default function App() {
   );
 }
 
-function ProductThumb({ url, name }) {
-  if (!url) {
-    return (
-      <div style={{
-        width: 36, height: 36, borderRadius: 6, background: 'var(--bg-subtle)',
-        border: '1px solid var(--border-hairline)', display: 'grid', placeItems: 'center', flexShrink: 0,
-      }}>
-        <Package size={15} color="var(--text-muted)" />
-      </div>
-    );
-  }
+function ProductThumb({ url, name, categories }) {
   return (
-    <img
+    <ProductImage
       src={url}
       alt={name}
+      categories={categories}
       style={{
         width: 36, height: 36, borderRadius: 6, objectFit: 'cover',
         background: '#ffffff', border: '1px solid var(--border-hairline)', flexShrink: 0,
       }}
+      fallbackWrapper={
+        <div style={{
+          width: 36, height: 36, borderRadius: 6, background: 'var(--bg-subtle)',
+          border: '1px solid var(--border-hairline)', display: 'grid', placeItems: 'center', flexShrink: 0,
+        }}>
+          <Package size={15} color="var(--text-muted)" />
+        </div>
+      }
     />
   );
 }

@@ -10,6 +10,7 @@ import {
   Package,
 } from 'lucide-react';
 import { api } from './api';
+import ProductImage from './ProductImage.jsx';
 
 export default function Storefront({
   stores,
@@ -225,11 +226,7 @@ export default function Storefront({
             return (
               <div key={p.id} className="product-card">
                 <div className="product-card-media" onClick={() => setSelectedProduct(p)}>
-                  {p.imageUrl ? (
-                    <img src={p.imageUrl} alt={p.name} loading="lazy" />
-                  ) : (
-                    <Package size={36} color="#9ca3af" />
-                  )}
+                  <ProductImage src={p.imageUrl} alt={p.name} categories={p.categories} loading="lazy" fallbackSize={36} />
                 </div>
                 <div className="product-card-body">
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
@@ -280,11 +277,13 @@ export default function Storefront({
               <button className="btn" onClick={() => setSelectedProduct(null)}>Close</button>
             </div>
             <div style={{ height: 240, background: '#ffffff', borderRadius: 8, display: 'grid', placeItems: 'center', padding: 16 }}>
-              {selectedProduct.imageUrl ? (
-                <img src={selectedProduct.imageUrl} alt={selectedProduct.name} style={{ maxHeight: 208, maxWidth: '100%', objectFit: 'contain' }} />
-              ) : (
-                <Package size={44} color="#9ca3af" />
-              )}
+              <ProductImage
+                src={selectedProduct.imageUrl}
+                alt={selectedProduct.name}
+                categories={selectedProduct.categories}
+                style={{ maxHeight: 208, maxWidth: '100%', objectFit: 'contain' }}
+                fallbackSize={44}
+              />
             </div>
             <div>
               <h2 style={{ fontSize: 18, fontWeight: 600 }}>{selectedProduct.name}</h2>
@@ -355,11 +354,15 @@ export default function Storefront({
                         background: 'var(--bg-canvas)',
                       }}
                     >
-                      <img
-                        src={product.imageUrl}
-                        alt={product.name}
-                        style={{ width: 48, height: 48, borderRadius: 6, objectFit: 'contain', background: '#ffffff', padding: 4 }}
-                      />
+                      <div style={{ width: 48, height: 48, borderRadius: 6, background: '#ffffff', padding: 4, display: 'grid', placeItems: 'center', flexShrink: 0 }}>
+                        <ProductImage
+                          src={product.imageUrl}
+                          alt={product.name}
+                          categories={product.categories}
+                          style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+                          fallbackSize={20}
+                        />
+                      </div>
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <div style={{ fontSize: 13, fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                           {product.name}

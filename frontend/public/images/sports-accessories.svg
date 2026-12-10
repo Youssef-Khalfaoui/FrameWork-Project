@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f3f4f6"/>
+    </linearGradient>
+    <radialGradient id="leather" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#b45309"/>
+      <stop offset="100%" stop-color="#78350f"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <ellipse cx="170" cy="306" rx="105" ry="14" fill="#000" opacity="0.1"/>
+  <ellipse cx="290" cy="316" rx="48" ry="10" fill="#000" opacity="0.1"/>
+  <ellipse cx="170" cy="200" rx="115" ry="74" transform="rotate(-18 170 200)" fill="url(#leather)" stroke="#451a03" stroke-width="2"/>
+  <path d="M126 168 L206 142" stroke="#fef3c7" stroke-width="5" stroke-linecap="round"/>
+  <path d="M142 152 L147 170 M158 147 L163 165 M174 142 L179 160 M190 137 L195 155" stroke="#fef3c7" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="292" cy="264" r="44" fill="#f9fafb" stroke="#d1d5db" stroke-width="2"/>
+  <path d="M262 242 C280 258, 280 272, 262 288" stroke="#dc2626" stroke-width="3" stroke-dasharray="5 4" fill="none"/>
+  <path d="M322 242 C304 258, 304 272, 322 288" stroke="#dc2626" stroke-width="3" stroke-dasharray="5 4" fill="none"/>
+</svg>
