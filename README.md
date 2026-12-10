@@ -9,8 +9,9 @@ Projet universitaire (**ESCT / ISAMM — 2026-2027**) : une API REST e-commerce 
 ```text
 FrameWork-Project/
 ├── backend/       # API REST Spring Boot 4 (Java 21, Spring Data JPA, H2 / MySQL)
-└── frontend/      # Admin Console + Boutique Client (React 19, Vite)
-    └── public/images/  # Images locales de secours (fallback automatique hors-ligne)
+├── frontend/      # Admin Console + Boutique Client (React 19, Vite)
+│   └── public/images/  # Images produits locales + fallback automatique
+└── postman/       # Collection Postman v2.1 (71 requêtes : CRUD, associations, erreurs)
 ```
 
 ---
@@ -118,3 +119,12 @@ Ouvrez **`http://localhost:5173/`** dans votre navigateur.
 | **Produits** | `GET / POST /products`, `GET / PUT / DELETE /products/{id}`, `GET /products/low-stock`, `GET /products/search` |
 | **Clients** | `GET / POST /customers`, `GET / PUT / DELETE /customers/{id}`, `GET /customers/search` |
 | **Commandes** | `GET / POST /orders`, `GET / PUT / DELETE /orders/{id}`, `PATCH /orders/{id}/status`, `GET /orders/search` |
+| **Lignes de commande** | `GET / POST /order-items`, `GET / PUT / DELETE /order-items/{id}` |
+
+---
+
+## 7. Collection Postman
+
+Importez `postman/Kestrel_Commerce_API.postman_collection.json` dans **Postman** :
+- **7 dossiers** (`Dashboard`, `MerchantStore`, `Category`, `Product`, `Customer`, `CustomerOrder`, `OrderItem`)
+- **71 requêtes** couvrant tous les cas normaux (`200`, `201`, `204`) et les cas d'erreur (`400`, `404`, `409`).
