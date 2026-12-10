@@ -1,6 +1,6 @@
-# Kestrel Commerce — API REST Spring Boot & Boutique Admin
+# Kestrel Commerce — Spring Boot REST API & Boutique Admin
 
-Projet universitaire (**ESCT / ISAMM — 2026-2027**) inspiré de **Shopizer** : une API REST complète en **Spring Boot** accompagnée d'une **Console d'Administration** et d'une **Boutique Client** connectées en temps réel.
+Projet universitaire (**ESCT / ISAMM — 2026-2027**) inspiré de **Shopizer** : une API REST complète en **Spring Boot** connectée en temps réel à une **Console d'Administration** et une **Boutique Client** (**React 19 + Vite**).
 
 ---
 
@@ -9,47 +9,75 @@ Projet universitaire (**ESCT / ISAMM — 2026-2027**) inspiré de **Shopizer** :
 ```text
 FrameWork-Project/
 ├── backend/       # API REST Spring Boot 4 (Java 21, Spring Data JPA, H2 / MySQL)
-└── frontend/      # Interface Admin Console + Boutique Client (React 19, Vite)
+└── frontend/      # Admin Console + Boutique Client (React 19, Vite)
+    └── public/images/  # Images locales de secours (fallback automatique hors-ligne)
 ```
 
 ---
 
-## Prérequis
+## 1. Prérequis (à installer une seule fois)
 
+- **Git**
 - **Java 21** (JDK 21+)
-- **Node.js 20+** et **npm** (pour l'interface front-end)
-- *(Optionnel)* **MySQL 8+** si vous souhaitez utiliser le profil `mysql` à la place de H2
+- **Node.js 20+** et **npm**
+- *(Optionnel)* **MySQL 8+** uniquement si vous voulez remplacer la base en mémoire H2
+
+Vérifiez vos versions dans un terminal :
+
+```bash
+java -version
+node -v
+npm -v
+```
 
 ---
 
-## 1. Lancer le Backend (Spring Boot)
+## 2. Cloner le projet
 
-Le projet inclut le Maven Wrapper (`mvnw.cmd` / `./mvnw`), aucune installation globale de Maven n'est nécessaire.
+```bash
+git clone https://github.com/Youssef-Khalfaoui/FrameWork-Project.git
+cd FrameWork-Project
+```
 
+---
+
+## 3. Lancer le Backend (Terminal 1)
+
+Le projet inclut le Maven Wrapper (`mvnw` / `mvnw.cmd`) : **aucune installation de Maven n'est nécessaire**.
+
+**macOS / Linux :**
 ```bash
 cd backend
 ./mvnw spring-boot:run
 ```
 
-*(Sous Windows PowerShell : `.\mvnw.cmd spring-boot:run`)*
+**Windows (PowerShell) :**
+```powershell
+cd backend
+.\mvnw.cmd spring-boot:run
+```
+
+Attendez le message `Started ShopizerAdminApplication` (port **8088**).
 
 - **API REST :** `http://localhost:8088/api/v1`
-- **Console H2 :** `http://localhost:8088/h2-console`
-  - JDBC URL : `jdbc:h2:mem:shopizerdb`
-  - User : `sa` | Password : *(vide)*
-- Au démarrage, `DataSeeder` initialise automatiquement **3 boutiques**, **8 catégories**, **47 produits**, **7 clients** et **8 commandes**.
+- **Console H2 (base en mémoire) :** `http://localhost:8088/h2-console`
+  - **JDBC URL :** `jdbc:h2:mem:shopizerdb`
+  - **User :** `sa` | **Password :** *(laisser vide)*
+- Au démarrage, `DataSeeder` crée automatiquement **3 boutiques**, **8 catégories**, **47 produits**, **7 clients** et **8 commandes**.
 
-### Utiliser MySQL (Optionnel)
-
-Lancer le backend avec le profil `mysql` :
+### Optionnel : Utiliser MySQL à la place de H2
 
 ```bash
 ./mvnw spring-boot:run -Dspring-boot.run.profiles=mysql
 ```
 
+*(Configurez vos identifiants MySQL dans `backend/src/main/resources/application-mysql.properties`.)*
+
 ---
 
-## 2. Lancer le Frontend (Admin Console & Boutique)
+## 4. Lancer le Frontend (Terminal 2)
+
+Ouvrez un **nouveau terminal** à la racine du projet :
 
 ```bash
 cd frontend
@@ -57,5 +85,36 @@ npm install
 npm run dev
 ```
 
-- Ouvrir **`http://localhost:5173/`** dans votre navigateur.
-- Utilisez le bouton **View Boutique** dans la barre supérieure pour basculer vers la boutique client, et **Admin Console** pour revenir à l'administration.
+Ouvrez **`http://localhost:5173/`** dans votre navigateur.
+
+*(Le serveur Vite redirige automatiquement les requêtes `/api/v1/...` vers `http://localhost:8088`.)*
+
+---
+
+## 5. Comment utiliser l'application
+
+### A. Console d'Administration (`Admin Console`)
+- **Overview :** Tableau de bord avec le chiffre d'affaires, les commandes en attente, le nombre de produits/boutiques et les alertes de stock faible (`<= 5`).
+- **Store scope (barre latérale) :** Filtre les commandes et les produits par boutique.
+- **Orders :** Consultez les commandes, filtrez par statut et mettez à jour le statut (`PENDING`, `CONFIRMED`, `SHIPPED`, `DELIVERED`, `CANCELLED`).
+- **Products / Categories / Customers / Merchant Stores :** Créez, recherchez, modifiez ou supprimez des éléments en temps réel.
+
+### B. Boutique Client (`Boutique`)
+1. Cliquez sur **View Boutique** dans la barre supérieure.
+2. Filtrez par **boutique**, par **catégorie** ou via la barre de **recherche**.
+3. Cliquez sur un produit pour voir ses détails, ou cliquez sur **Select** pour l'ajouter au panier (**Bag**).
+4. Ouvrez **Bag**, ajustez les quantités, saisissez une adresse de livraison et cliquez sur **Complete Order**.
+5. Revenez sur **Admin Console** pour voir la nouvelle commande apparaître et le stock se mettre à jour.
+
+---
+
+## 6. Principaux endpoints API (`/api/v1`)
+
+| Ressource | Endpoints principaux |
+| :--- | :--- |
+| **Dashboard** | `GET /dashboard/summary` |
+| **Boutiques** | `GET / POST /stores`, `GET / PUT / DELETE /stores/{id}`, `GET /stores/search` |
+| **Catégories** | `GET / POST /categories`, `GET / PUT / DELETE /categories/{id}`, `GET /categories/search` |
+| **Produits** | `GET / POST /products`, `GET / PUT / DELETE /products/{id}`, `GET /products/low-stock`, `GET /products/search` |
+| **Clients** | `GET / POST /customers`, `GET / PUT / DELETE /customers/{id}`, `GET /customers/search` |
+| **Commandes** | `GET / POST /orders`, `GET / PUT / DELETE /orders/{id}`, `PATCH /orders/{id}/status`, `GET /orders/search` |
