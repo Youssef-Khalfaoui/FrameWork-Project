@@ -11,6 +11,7 @@ FrameWork-Project/
 ├── backend/       # API REST Spring Boot 4 (Java 21, Spring Data JPA, H2 / MySQL)
 ├── frontend/      # Admin Console + Boutique Client (React 19, Vite)
 │   └── public/images/  # Images produits locales + fallback automatique
+├── database/      # Script SQL MySQL (schéma + données de test)
 └── postman/       # Collection Postman v2.1 (71 requêtes : CRUD, associations, erreurs)
 ```
 
@@ -72,7 +73,7 @@ Attendez le message `Tomcat started on port 8088` (port **8088**).
 ./mvnw spring-boot:run -Dspring-boot.run.profiles=mysql
 ```
 
-*(Configurez vos identifiants MySQL dans `backend/src/main/resources/application-mysql.properties`.)*
+*(Configurez vos identifiants MySQL dans `backend/src/main/resources/application-mysql.properties`. Un export complet schéma + données de test est disponible dans `database/kestrel_commerce_mysql.sql`.)*
 
 ---
 
