@@ -12,6 +12,8 @@ import {
   Pencil,
   RefreshCw,
   ExternalLink,
+  Menu,
+  X,
 } from 'lucide-react';
 import { api } from './api';
 import Storefront from './Storefront.jsx';
@@ -42,6 +44,13 @@ function Modal({ title, onClose, children }) {
 export default function App() {
   const [surface, setSurface] = useState('admin');
   const [tab, setTab] = useState('overview');
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+
+  useEffect(() => {
+    document.title = surface === 'boutique'
+      ? 'Kestrel Boutique — Curated Storefront'
+      : 'Kestrel Commerce — Admin Console';
+  }, [surface]);
   const [stores, setStores] = useState([]);
   const [selectedStoreId, setSelectedStoreId] = useState('');
   const [summary, setSummary] = useState(null);
@@ -143,7 +152,11 @@ export default function App() {
 
   return (
     <div className="shell">
-      <aside className="sidebar">
+      <div
+        className={`sidebar-backdrop ${mobileNavOpen ? 'open' : ''}`}
+        onClick={() => setMobileNavOpen(false)}
+      />
+      <aside className={`sidebar ${mobileNavOpen ? 'open' : ''}`}>
         <div className="brand">
           <img
             src="/kestrel-logo.jpg"
@@ -186,7 +199,7 @@ export default function App() {
             <button
               key={id}
               className={`nav-item ${tab === id ? 'active' : ''}`}
-              onClick={() => setTab(id)}
+              onClick={() => { setTab(id); setMobileNavOpen(false); }}
             >
               <Icon size={16} />
               {label}
@@ -204,7 +217,7 @@ export default function App() {
             <button
               key={id}
               className={`nav-item ${tab === id ? 'active' : ''}`}
-              onClick={() => setTab(id)}
+              onClick={() => { setTab(id); setMobileNavOpen(false); }}
             >
               <Icon size={16} />
               {label}
@@ -216,6 +229,14 @@ export default function App() {
       <div className="main-area">
         <header className="topbar">
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 13, color: 'var(--text-secondary)' }}>
+            <button
+              className="btn mobile-menu-btn"
+              aria-label={mobileNavOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              onClick={() => setMobileNavOpen((v) => !v)}
+              style={{ padding: '0 8px' }}
+            >
+              {mobileNavOpen ? <X size={16} /> : <Menu size={16} />}
+            </button>
             <span style={{ fontWeight: 500, color: 'var(--text-primary)' }}>Operations Workspace</span>
             <span style={{ color: 'var(--text-muted)' }}>·</span>
             <span style={{ color: 'var(--text-muted)' }}>
@@ -390,6 +411,7 @@ export default function App() {
                           <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
                             <button
                               className="btn"
+                              aria-label={`Edit ${p.name}`}
                               style={{ marginRight: 6 }}
                               onClick={() => setProductModal({
                                 id: p.id,
@@ -406,7 +428,7 @@ export default function App() {
                             >
                               <Pencil size={13} />
                             </button>
-                            <button className="btn btn-danger" onClick={() => runAction(() => api.deleteProduct(p.id))}>
+                            <button className="btn btn-danger" aria-label={`Delete ${p.name}`} onClick={() => runAction(() => api.deleteProduct(p.id))}>
                               <Trash2 size={13} />
                             </button>
                           </td>

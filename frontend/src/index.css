@@ -219,13 +219,29 @@ body {
 
 .input, .select {
   height: 34px;
-  padding: 0 10px;
+  padding: 0 12px;
   border: 1px solid var(--border-hairline);
   border-radius: 6px;
   font-size: 13px;
+  line-height: 1.2;
   color: var(--text-primary);
   background: var(--bg-surface);
   outline: none;
+  box-sizing: border-box;
+  vertical-align: middle;
+}
+
+.select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 32px;
+  padding-top: 0;
+  padding-bottom: 0;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23a1a9b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 14px 14px;
 }
 
 .input:focus, .select:focus {
@@ -238,8 +254,11 @@ body {
   border-radius: 6px;
   font-size: 13px;
   font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
   cursor: pointer;
   border: 1px solid var(--border-hairline);
@@ -307,11 +326,14 @@ tr:last-child td {
 .badge {
   display: inline-flex;
   align-items: center;
-  padding: 2px 8px;
+  padding: 3px 9px;
   border-radius: 999px;
   font-size: 11px;
   font-weight: 600;
+  line-height: 1.35;
   letter-spacing: 0.01em;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .badge-neutral { background: var(--bg-subtle); color: var(--text-secondary); }
@@ -389,15 +411,16 @@ tr:last-child td {
   position: sticky;
   top: 0;
   z-index: 30;
-  height: 60px;
+  min-height: 60px;
   background: rgba(18, 23, 33, 0.92);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border-hairline);
-  padding: 0 28px;
+  padding: 10px 28px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .storefront-container {
@@ -548,8 +571,36 @@ tr:last-child td {
   .product-grid { grid-template-columns: 1fr; }
 }
 
+.mobile-menu-btn {
+  display: none;
+}
+
+.sidebar-backdrop {
+  display: none;
+}
+
 @media (max-width: 960px) {
   .shell { grid-template-columns: 1fr; }
-  .sidebar { display: none; }
+  .mobile-menu-btn { display: inline-flex; }
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 260px;
+    z-index: 70;
+    transform: translateX(-100%);
+    transition: transform 180ms ease;
+  }
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  .sidebar-backdrop.open {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 65;
+  }
   .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
