@@ -8,10 +8,10 @@
 		<version>4.2.0</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
-	<groupId>com.esct.shopizer</groupId>
-	<artifactId>shopizer-admin</artifactId>
+	<groupId>com.esct.kestrel</groupId>
+	<artifactId>kestrel-admin</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>shopizer-admin</name>
+	<name>kestrel-admin</name>
 	<description/>
 	<url/>
 	<licenses>

@@ -1,10 +1,10 @@
 -- ============================================================================
 -- Kestrel Commerce — Export SQL MySQL (Schéma + Données de test)
--- Base cible : shopizer_admin (profil application-mysql.properties)
+-- Base cible : kestrel_admin (profil application-mysql.properties)
 -- ============================================================================
 
-CREATE DATABASE IF NOT EXISTS `shopizer_admin` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE `shopizer_admin`;
+CREATE DATABASE IF NOT EXISTS `kestrel_admin` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE `kestrel_admin`;
 
 SET FOREIGN_KEY_CHECKS = 0;
 DROP TABLE IF EXISTS `order_items`;
