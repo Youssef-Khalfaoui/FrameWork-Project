@@ -8,10 +8,9 @@ Projet universitaire (**ESCT / ISAMM — 2026-2027**) : une API REST e-commerce 
 
 ```text
 FrameWork-Project/
-├── backend/       # API REST Spring Boot 4 (Java 21, Spring Data JPA, H2 / MySQL)
+├── backend/       # API REST Spring Boot 4 (Java 21, Spring Data JPA, H2)
 ├── frontend/      # Admin Console + Boutique Client (React 19, Vite)
 │   └── public/images/  # Images produits locales + fallback automatique
-├── database/      # Script SQL MySQL (schéma + données de test)
 └── postman/       # Collection Postman v2.1 (71 requêtes : CRUD, associations, erreurs)
 ```
 
@@ -22,7 +21,6 @@ FrameWork-Project/
 - **Git**
 - **Java 21** (JDK 21+)
 - **Node.js 20+** et **npm**
-- *(Optionnel)* **MySQL 8+** uniquement si vous voulez remplacer la base en mémoire H2
 
 Vérifiez vos versions dans un terminal :
 
@@ -67,13 +65,6 @@ Attendez le message `Tomcat started on port 8088` (port **8088**).
   - **User :** `sa` | **Password :** *(laisser vide)*
 - Au démarrage, `DataSeeder` crée automatiquement **3 boutiques**, **8 catégories**, **47 produits**, **7 clients** et **8 commandes**.
 
-### Optionnel : Utiliser MySQL à la place de H2
-
-```bash
-./mvnw spring-boot:run -Dspring-boot.run.profiles=mysql
-```
-
-*(Configurez vos identifiants MySQL dans `backend/src/main/resources/application-mysql.properties`. Un export complet schéma + données de test est disponible dans `database/kestrel_commerce_mysql.sql`.)*
 
 ---
 
